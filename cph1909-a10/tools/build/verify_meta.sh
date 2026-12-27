@@ -64,6 +64,18 @@ if grep -q 'Indosat IMS 51001' "$DEV/configs/apns-custom.conf" && \
 else
     fail "Indosat 51001 VoLTE/APN config missing"
 fi
+if python3 - "$DEV/configs/audio/audio_effects.xml" <<'PY' >/dev/null 2>&1
+import sys, xml.etree.ElementTree as ET
+root = ET.parse(sys.argv[1]).getroot()
+def ln(tag): return tag.split('}')[-1]
+libs = [el.get('path') for el in root.iter() if ln(el.tag) == 'library']
+assert libs and all('/' not in p for p in libs), "library paths must be bare names"
+PY
+then
+    pass "audio_effects.xml library paths are bare names"
+else
+    fail "audio_effects.xml library paths must be bare names"
+fi
 if grep -q 'FMRadio' "$DEV/device.mk"; then
     fail "FMRadio app packaged (does not compile for this tree)"
 else

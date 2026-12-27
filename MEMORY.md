@@ -13,7 +13,7 @@
 
 ## Pinned content repos (2026-12-27)
 
-- `android_device_oppo_CPH1909`: `96e8c67` — audio effects enabled, Dirac
+- `android_device_oppo_CPH1909`: `8247f9e` — audio effects enabled, Dirac
   removed from XML, 0016 patch and stock `media_profiles.xml` entry removed;
   Indosat 51001 IMS APN + carrier config added (see
   device-logs status report actions below).
@@ -40,7 +40,11 @@
   entries removed (32-bit-only libs, services not shipped). Source
   `libreverbwrapper` statically links AOSP `libreverb`; stock
   `/vendor/lib{,64}/libreverb.so` is a different MTK library required by
-  `audio.primary.mt6765.so`.
+  `audio.primary.mt6765.so`. AudioFX initially failed to create the
+  Equalizer (`status: -2`, `logcat_audiofx_20261227.txt`) because the XML
+  used absolute `.conf`-style library paths; the XML loader prefixes paths
+  with `LD_EFFECT_LIBRARY_PATH`, so only bare file names resolve (fixed in
+  device `8247f9e`).
 - **Media profiles**: device copy `configs/media/media_profiles_V1_0.xml`
   installed as `/vendor/etc/media_profiles_V1_0.xml` (Android 10 search path,
   `media.settings.xml` override); stock vendor `media_profiles.xml` removed.
