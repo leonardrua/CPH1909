@@ -323,3 +323,5 @@ Setelah pulih, jalankan `setprop sys.usb.config adb` bila USB belum otomatis kem
 ---
 
 _Imported into the CPH1909 meta repo on 2026-12-27 with serial/IMSI/ICCID/phone/Wi-Fi identifiers redacted. Fixes applied in device commit 50acf46: Indosat 51001 IMS APN + carrier VoLTE/VT overlay, FMRadio app package, android.hardware.flashlight feature declaration. GPS GET_RTC_FAIL, fingerprint enrolment and deep-sleep items are documented in MEMORY.md as needing outdoor/device retest (no code change); encryption and SELinux enforcing are deliberately out of scope._
+
+_Correction (2026-12-27, device owner): flashlight actually works in this build — the QS "Lampu Senter" tile is shown active in `evidence/flashlight-qs-tile-2026-12-27.jpg` (sha256 a16459effd25f3e0f432ee4f4f46d39a6fa21c3e91a209d8e60b6d9fbf79288b). The ❌ above relied on the absent legacy `dumpsys torch` service (Android 10 torch goes through CameraManager.setTorchMode) and the disabled Camera2-app flash toggle._

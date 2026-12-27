@@ -1,5 +1,10 @@
 # Evidence
 
+- `status-report-2026-12-27.md` — redacted on-device feature status report
+  for build `20261227` (see correction note at the end of the file).
+- `flashlight-qs-tile-2026-12-27.jpg` — device-owner photo showing the QS
+  flashlight ("Lampu Senter") tile active, proving torch works in that build.
+
 ## `device-logs/`
 
 Captured text logs from earlier bring-up/debug sessions on the OPPO A5s

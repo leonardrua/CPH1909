@@ -61,10 +61,14 @@ Applied from that report (device `50acf46`):
   the report showed `mVopsSupport=1` but an empty IMS capability request and
   no IMS PDN on Indosat.
 - **FM**: packaged LineageOS `FMRadio` (HAL + MT6631 driver already present).
-- **Flashlight**: declared `android.hardware.flashlight` feature. Remaining
-  gap is inside the MTK camera HAL: light@2.0 has no FLASHLIGHT type and the
-  QS/Camera torch path needs the HAL's `FLASH_INFO_AVAILABLE`; verify on
-  device after flashing.
+- **Flashlight**: actually working in the 20261227 build — QS panel photo
+  (`evidence/flashlight-qs-tile-2026-12-27.jpg`) shows the "Lampu Senter"
+  tile in its active state. The status report's ❌ was based on the missing
+  legacy `dumpsys torch` service (not present on Android 10, where torch goes
+  through `CameraManager.setTorchMode`) and the disabled Camera2-app flash
+  toggle. Device `50acf46` additionally declares the
+  `android.hardware.flashlight` feature; camera-HAL characteristics remain
+  as-is.
 
 Not code-fixed here (documented, need device retest):
 
