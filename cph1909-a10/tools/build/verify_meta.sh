@@ -69,11 +69,11 @@ if grep -q '^    FMRadio$' "$DEV/device.mk"; then
 else
     fail "FMRadio app missing"
 fi
-if [ -f "$DEV/configs/permissions/android.hardware.flashlight.xml" ] && \
-   grep -q 'android.hardware.flashlight.xml' "$DEV/device.mk"; then
-    pass "flashlight feature declared"
+if [ ! -f "$DEV/configs/permissions/android.hardware.flashlight.xml" ] && \
+   ! grep -q 'android.hardware.flashlight.xml' "$DEV/device.mk"; then
+    pass "flashlight feature declaration removed (torch works without it)"
 else
-    fail "flashlight feature declaration missing"
+    fail "flashlight feature declaration still present"
 fi
 if [ -f evidence/status-report-2026-12-27.md ] && \
    ! grep -qE 'JVMRQWPNAQNRCIWK|89620160002888223295' evidence/status-report-2026-12-27.md; then

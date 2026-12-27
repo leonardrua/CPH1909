@@ -13,10 +13,10 @@
 
 ## Pinned content repos (2026-12-27)
 
-- `android_device_oppo_CPH1909`: `50acf46` — audio effects enabled, Dirac
+- `android_device_oppo_CPH1909`: `eb2d243` — audio effects enabled, Dirac
   removed from XML, 0016 patch and stock `media_profiles.xml` entry removed;
-  Indosat 51001 IMS APN + carrier config, FMRadio app and flashlight feature
-  declaration added (see device-logs status report actions below).
+  Indosat 51001 IMS APN + carrier config and FMRadio app added (see
+  device-logs status report actions below).
 - `android_vendor_oppo_CPH1909`: `aee2f55` — unused
   `vendor/etc/media_profiles.xml` blob removed.
 - `A5S-8.1-kernel-source`: `cd90e2f` — `xt_bpf` v1 pinned-path support,
@@ -66,9 +66,9 @@ Applied from that report (device `50acf46`):
   tile in its active state. The status report's ❌ was based on the missing
   legacy `dumpsys torch` service (not present on Android 10, where torch goes
   through `CameraManager.setTorchMode`) and the disabled Camera2-app flash
-  toggle. Device `50acf46` additionally declares the
-  `android.hardware.flashlight` feature; camera-HAL characteristics remain
-  as-is.
+  toggle. The `android.hardware.flashlight` feature declaration briefly
+  added in `50acf46` was removed again in `eb2d243` — the tile works
+  without it in the 20261227 build.
 
 Not code-fixed here (documented, need device retest):
 
