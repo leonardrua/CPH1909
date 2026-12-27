@@ -103,8 +103,9 @@ FFS workaround props are removed (kernel `4fc291340` fixes `USER_DS` in
 XML; the unused stock `media_profiles.xml` and 0016 TelephonyProvider patch are
 removed. The 2026-12-27 on-device status report
 (`evidence/status-report-2026-12-27.md`, redacted) led to Indosat 51001
-VoLTE/APN + carrier-config fixes and the FMRadio app in device `50acf46`
-(flashlight feature declaration from that commit removed again in `eb2d243`);
+VoLTE/APN + carrier-config fixes in device `50acf46`
+(flashlight feature declaration from that commit removed again in `eb2d243`,
+FMRadio app removed in `96e8c67` as it does not compile for this tree);
 GPS/fingerprint/SMS/deep-sleep items there
 still need outdoor/device retests (see `MEMORY.md`). Encryption and SELinux
 enforcing remain out of scope.

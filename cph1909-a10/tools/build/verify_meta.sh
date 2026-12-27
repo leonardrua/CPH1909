@@ -64,10 +64,10 @@ if grep -q 'Indosat IMS 51001' "$DEV/configs/apns-custom.conf" && \
 else
     fail "Indosat 51001 VoLTE/APN config missing"
 fi
-if grep -q '^    FMRadio$' "$DEV/device.mk"; then
-    pass "FMRadio app packaged"
+if grep -q 'FMRadio' "$DEV/device.mk"; then
+    fail "FMRadio app packaged (does not compile for this tree)"
 else
-    fail "FMRadio app missing"
+    pass "FMRadio app absent"
 fi
 if [ ! -f "$DEV/configs/permissions/android.hardware.flashlight.xml" ] && \
    ! grep -q 'android.hardware.flashlight.xml' "$DEV/device.mk"; then

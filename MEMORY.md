@@ -13,9 +13,9 @@
 
 ## Pinned content repos (2026-12-27)
 
-- `android_device_oppo_CPH1909`: `eb2d243` — audio effects enabled, Dirac
+- `android_device_oppo_CPH1909`: `96e8c67` — audio effects enabled, Dirac
   removed from XML, 0016 patch and stock `media_profiles.xml` entry removed;
-  Indosat 51001 IMS APN + carrier config and FMRadio app added (see
+  Indosat 51001 IMS APN + carrier config added (see
   device-logs status report actions below).
 - `android_vendor_oppo_CPH1909`: `aee2f55` — unused
   `vendor/etc/media_profiles.xml` blob removed.
@@ -60,7 +60,9 @@ Applied from that report (device `50acf46`):
   `carrier_volte/vt_available=true` for 510/01 (previously Airtel-only);
   the report showed `mVopsSupport=1` but an empty IMS capability request and
   no IMS PDN on Indosat.
-- **FM**: packaged LineageOS `FMRadio` (HAL + MT6631 driver already present).
+- **FM**: HAL + MT6631 driver present but no FM app ships; the LineageOS
+  `FMRadio` app does not compile for this tree (tried in `50acf46`, removed
+  in `96e8c67`), so FM remains without UI until that is resolved.
 - **Flashlight**: actually working in the 20261227 build — QS panel photo
   (`evidence/flashlight-qs-tile-2026-12-27.jpg`) shows the "Lampu Senter"
   tile in its active state. The status report's ❌ was based on the missing
