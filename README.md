@@ -1,7 +1,7 @@
 # CPH1909 — OPPO A5s (MT6765) LineageOS 17.1 meta repository
 
 XDA-style, GitLab/GitHub-ready orchestration repo for the **OPPO A5s / CPH1909**
-(MediaTek MT6765 / Helio P22, 3/4 GB RAM) running **LineageOS 17.1 / Android 10**,
+(MediaTek MT6765 / Helio P35, 3/4 GB RAM) running **LineageOS 17.1 / Android 10**,
 with the ported 4.9.80 kernel branch `lineageos-no-bakasu-susfs`.
 
 This meta repo pins the three content repositories as submodules, tracks

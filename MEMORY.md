@@ -4,7 +4,7 @@
 
 | Item | Value |
 | --- | --- |
-| Device | OPPO A5s / CPH1909 (MT6765 / Helio P22), `a46` board |
+| Device | OPPO A5s / CPH1909 (MT6765 / Helio P35), `a46` board |
 | RAM | 3/4 GB (not low-RAM) |
 | OS | LineageOS 17.1 / Android 10 (`QQ3A.200805.001`) |
 | Stock | ColorOS 5.2 / Android 8.1 blobs, FCM 2, sepolicy 27.0 |
