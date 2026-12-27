@@ -104,6 +104,21 @@ XML; the unused stock `media_profiles.xml` and 0016 TelephonyProvider patch are
 removed. Runtime verification of the post-fix BPF/data-limit path still needs a
 fresh build and logcat/dmesg capture on hardware.
 
+## Publishing (same namespace as the content repos)
+
+No token is stored in any repo. Create `CPH1909` in the same GitHub/GitLab
+namespace as the three content repos so the relative `.gitmodules` URLs resolve,
+then push content repos first and the meta repo last:
+
+```bash
+for r in android_device_oppo_CPH1909 android_vendor_oppo_CPH1909 A5S-8.1-kernel-source; do
+  ( cd "$r" && git push origin HEAD )
+done
+git push --recurse-submodules=check -u origin main
+```
+
+Never commit tokens or signing keys; use a credential helper or CI variable.
+
 ## License / disclaimer
 
 Device/vendor code and documentation are provided as-is for personal
