@@ -78,10 +78,14 @@ Applied from that report (device `50acf46`):
 
 Not code-fixed here (documented, need device retest):
 
-- **GPS `GET_RTC_FAIL`**: mnld uses `clock_gettime` (no `/dev/rtc*` string);
-  indoor ADB tests may simply have no satellite fix. Retest outdoors and
-  check `$GNGGA` fix quality / Last Known Locations before touching
-  `gps.clock.type`.
+- **GPS `GET_RTC_FAIL`**: analyzed 2026-12-27
+  (`evidence/gps-get-rtc-fail-analysis.md`, sources searched via `gh` +
+  web). The log line is mnld's else-branch when libmnl has no receiver
+  RTC drift/age yet — a symptom of cold-start/no-fix (indoor tests),
+  not a kernel RTC bug: mnld never opens `/dev/rtc*`, the Dec 24 log
+  shows `GET_RTC_OK` when the receiver had time info, EPO aiding is
+  default-on, and `gps.clock.type` is an output-only prop mnld sets
+  itself. No code change; verify outdoors (`$GNGGA` quality ≥ 1).
 - **Fingerprint enrolment**: correctly redirects to lockscreen setup first;
   needs PIN/pattern + physical finger to verify the Egis HAL end-to-end.
 - **SMS default app**: `sms_default_application=null` was restored by the

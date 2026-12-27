@@ -120,6 +120,7 @@ done
 for f in README.md AGENTS.md MEMORY.md PRD.md .gitmodules \
          manifests/pins.json manifests/repos.xml \
          cph1909-a10/docs/BUILDING.md evidence/README.md \
+         evidence/gps-get-rtc-fail-analysis.md \
          "$DEV/README.md" "$KER/Makefile"; do
     require_file "$f"
 done
