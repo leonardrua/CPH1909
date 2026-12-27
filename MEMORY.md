@@ -13,8 +13,10 @@
 
 ## Pinned content repos (2026-12-27)
 
-- `android_device_oppo_CPH1909`: `845ebaa` — audio effects enabled, Dirac
-  removed from XML, 0016 patch and stock `media_profiles.xml` entry removed.
+- `android_device_oppo_CPH1909`: `50acf46` — audio effects enabled, Dirac
+  removed from XML, 0016 patch and stock `media_profiles.xml` entry removed;
+  Indosat 51001 IMS APN + carrier config, FMRadio app and flashlight feature
+  declaration added (see device-logs status report actions below).
 - `android_vendor_oppo_CPH1909`: `aee2f55` — unused
   `vendor/etc/media_profiles.xml` blob removed.
 - `A5S-8.1-kernel-source`: `cd90e2f` — `xt_bpf` v1 pinned-path support,
@@ -44,6 +46,39 @@
   `media.settings.xml` override); stock vendor `media_profiles.xml` removed.
 - **Hotspot NAT**: `TARGET_IGNORES_FTP_PPTP_CONNTRACK_FAILURE := true`
   omits the two CT helper rules this kernel lacks.
+
+## On-device status report (2026-12-27)
+
+`evidence/status-report-2026-12-27.md` (redacted import of the deviceowner's
+feature-status report for build `20261227`) found 23 features working,
+5 limited (FM, GPS, SMS, fingerprint, deep sleep) and 4 broken (encryption,
+VoLTE, flashlight, SELinux enforcing).
+
+Applied from that report (device `50acf46`):
+
+- **VoLTE on Indosat 51001**: added `Indosat IMS 51001` APN and
+  `carrier_volte/vt_available=true` for 510/01 (previously Airtel-only);
+  the report showed `mVopsSupport=1` but an empty IMS capability request and
+  no IMS PDN on Indosat.
+- **FM**: packaged LineageOS `FMRadio` (HAL + MT6631 driver already present).
+- **Flashlight**: declared `android.hardware.flashlight` feature. Remaining
+  gap is inside the MTK camera HAL: light@2.0 has no FLASHLIGHT type and the
+  QS/Camera torch path needs the HAL's `FLASH_INFO_AVAILABLE`; verify on
+  device after flashing.
+
+Not code-fixed here (documented, need device retest):
+
+- **GPS `GET_RTC_FAIL`**: mnld uses `clock_gettime` (no `/dev/rtc*` string);
+  indoor ADB tests may simply have no satellite fix. Retest outdoors and
+  check `$GNGGA` fix quality / Last Known Locations before touching
+  `gps.clock.type`.
+- **Fingerprint enrolment**: correctly redirects to lockscreen setup first;
+  needs PIN/pattern + physical finger to verify the Egis HAL end-to-end.
+- **SMS default app**: `sms_default_application=null` was restored by the
+  tester after verification; check RoleManager default on a clean first boot.
+- **Deep sleep**: USB-connected tests cannot reach `suspend_stats success>0`;
+  needs a disconnected ping/suspend-stats retest.
+- **Encryption / SELinux enforcing**: deliberately out of scope for now.
 
 ## Evidence
 

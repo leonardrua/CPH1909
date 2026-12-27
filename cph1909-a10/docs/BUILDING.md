@@ -18,7 +18,7 @@ git submodule status
 
 Expected pins (see `manifests/pins.json`):
 
-- `cph1909-a10/device/oppo/CPH1909`: `845ebaa26c985e6ad6abe53a7ed582ab52d6e29e`
+- `cph1909-a10/device/oppo/CPH1909`: `50acf46e3d7a3dd2403f7113886afc4b1a528a62`
 - `vendor/oppo/CPH1909`: `aee2f5583206e85a72d1e0a1aa28178cabd55d2f`
 - `cph1909-a10/kernel/oppo/CPH1909`: `cd90e2f0c48c0a6a20ac0442712c66123e7ca909`
 

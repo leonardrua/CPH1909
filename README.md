@@ -101,8 +101,12 @@ Static checks pass against the pinned HEADs: BPF stats/quota fixes and
 FFS workaround props are removed (kernel `4fc291340` fixes `USER_DS` in
 `ffs_user_copy_worker`); audio effects are enabled with Dirac removed from the
 XML; the unused stock `media_profiles.xml` and 0016 TelephonyProvider patch are
-removed. Runtime verification of the post-fix BPF/data-limit path still needs a
-fresh build and logcat/dmesg capture on hardware.
+removed. The 2026-12-27 on-device status report
+(`evidence/status-report-2026-12-27.md`, redacted) led to Indosat 51001
+VoLTE/APN + carrier-config fixes, the FMRadio app and the flashlight feature
+declaration in device `50acf46`; GPS/fingerprint/SMS/deep-sleep items there
+still need outdoor/device retests (see `MEMORY.md`). Encryption and SELinux
+enforcing remain out of scope.
 
 ## Publishing (same namespace as the content repos)
 

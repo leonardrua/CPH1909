@@ -58,6 +58,29 @@ if grep -q '^vendor/etc/media_profiles.xml$' "$DEV/proprietary-files.txt"; then
 else
     pass "blob extraction list clean"
 fi
+if grep -q 'Indosat IMS 51001' "$DEV/configs/apns-custom.conf" && \
+   grep -q 'mcc="510" mnc="01"' "$DEV/overlay/packages/apps/CarrierConfig/res/xml/vendor.xml"; then
+    pass "Indosat 51001 IMS APN + carrier VoLTE config"
+else
+    fail "Indosat 51001 VoLTE/APN config missing"
+fi
+if grep -q '^    FMRadio$' "$DEV/device.mk"; then
+    pass "FMRadio app packaged"
+else
+    fail "FMRadio app missing"
+fi
+if [ -f "$DEV/configs/permissions/android.hardware.flashlight.xml" ] && \
+   grep -q 'android.hardware.flashlight.xml' "$DEV/device.mk"; then
+    pass "flashlight feature declared"
+else
+    fail "flashlight feature declaration missing"
+fi
+if [ -f evidence/status-report-2026-12-27.md ] && \
+   ! grep -qE 'JVMRQWPNAQNRCIWK|89620160002888223295' evidence/status-report-2026-12-27.md; then
+    pass "status report imported (redacted)"
+else
+    fail "status report missing or unredacted"
+fi
 
 # 3. Kernel configs and required fixes
 for cfg in CONFIG_NETFILTER_XT_MATCH_BPF=y CONFIG_NETFILTER_XT_MATCH_QUOTA2=y \
