@@ -1,0 +1,10 @@
+<manifest>
+  <!-- CPH1909 (OPPO A5s, MT6765) LineageOS 17.1 local manifest.
+       Host the three content repos in the same group/namespace as this meta
+       repo so .gitmodules relative URLs resolve. For repo sync into a
+       LineageOS 17.1 tree, copy this file to .repo/local_manifests/cph1909.xml. -->
+  <remote name="cph1909" fetch="https://github.com/leonardrua" />
+  <project path="device/oppo/CPH1909" name="android_device_oppo_CPH1909" remote="cph1909" revision="main" />
+  <project path="vendor/oppo/CPH1909" name="android_vendor_oppo_CPH1909" remote="cph1909" revision="main" />
+  <project path="kernel/oppo/CPH1909" name="A5S-8.1-kernel-source" remote="cph1909" revision="lineageos-no-bakasu-susfs" />
+</manifest>

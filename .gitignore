@@ -1,0 +1,22 @@
+# LineageOS 17.1 / AOSP build trees (external, large)
+/lineage-17.1/
+/out/
+/cph1909-a10/out/
+/cph1909-a10/backups/
+/cph1909-a10/scratch/
+
+# Local stock / reference inputs (not redistributable)
+/docs/stock firmware/
+/stock/
+
+# Large flashable images, built intermediates and external release assets
+*.img
+*.zip
+!prebuilts/*.img
+
+# Editor / Python noise
+.DS_Store
+*.swp
+*~
+__pycache__/
+*.pyc

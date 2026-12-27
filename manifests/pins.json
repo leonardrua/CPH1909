@@ -1,0 +1,24 @@
+{
+  "project": "CPH1909",
+  "device": "OPPO A5s / CPH1909 (MT6765)",
+  "os": "LineageOS 17.1 / Android 10",
+  "kernel_branch": "lineageos-no-bakasu-susfs",
+  "kernel_config": "a46_defconfig",
+  "submodules": [
+    {
+      "path": "cph1909-a10/device/oppo/CPH1909",
+      "url": "../android_device_oppo_CPH1909",
+      "pin": "845ebaa26c985e6ad6abe53a7ed582ab52d6e29e"
+    },
+    {
+      "path": "vendor/oppo/CPH1909",
+      "url": "../android_vendor_oppo_CPH1909",
+      "pin": "aee2f5583206e85a72d1e0a1aa28178cabd55d2f"
+    },
+    {
+      "path": "cph1909-a10/kernel/oppo/CPH1909",
+      "url": "../A5S-8.1-kernel-source",
+      "pin": "cd90e2f0c48c0a6a20ac0442712c66123e7ca909"
+    }
+  ]
+}

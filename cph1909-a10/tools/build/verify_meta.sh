@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+# CPH1909 meta-repo gate: verify submodule pins, configs, patches, docs and evidence.
+# Static checks only: no device attached, no ROM build, no flash claim.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "$ROOT"
+
+FAIL=0
+pass() { echo "PASS: $*"; }
+fail() { echo "FAIL: $*"; FAIL=1; }
+
+DEV="cph1909-a10/device/oppo/CPH1909"
+VEN="vendor/oppo/CPH1909"
+KER="cph1909-a10/kernel/oppo/CPH1909"
+
+require_file() {
+    if [ -f "$1" ]; then pass "file $1"; else fail "missing file $1"; fi
+}
+
+# 1. Submodule pins and clean worktrees
+for p in "$DEV" "$VEN" "$KER"; do
+    pin=$(git ls-tree HEAD "$p" | awk '{print $3}')
+    head=$(git -C "$p" rev-parse HEAD)
+    if [ "$pin" = "$head" ]; then pass "pin $p $head"; else fail "pin drift $p: tree=$pin head=$head"; fi
+    if [ -z "$(git -C "$p" status --porcelain)" ]; then pass "clean $p"; else fail "dirty submodule $p"; fi
+done
+if [ -z "$(git status --porcelain --ignore-submodules=all)" ]; then pass "clean meta worktree"; else fail "dirty meta worktree"; fi
+
+# 2. Device configuration
+if grep -q '^TARGET_KERNEL_CONFIG := a46_defconfig$' "$DEV/BoardConfig.mk"; then
+    pass "device TARGET_KERNEL_CONFIG=a46_defconfig"
+else
+    fail "device TARGET_KERNEL_CONFIG mismatch"
+fi
+if grep -q '^TARGET_IGNORES_FTP_PPTP_CONNTRACK_FAILURE := true$' "$DEV/BoardConfig.mk"; then
+    pass "device hotspot NAT flag"
+else
+    fail "device hotspot NAT flag missing"
+fi
+if grep -q '^ro.audio.ignore_effects=' "$DEV/vendor.prop"; then
+    fail "audio effects still ignored"
+else
+    pass "audio effects enabled"
+fi
+if grep -qi 'library name="dirac"' "$DEV/configs/audio/audio_effects.xml"; then
+    fail "Dirac still present in audio_effects.xml"
+else
+    pass "Dirac absent from audio_effects.xml"
+fi
+if [ -f "$VEN/proprietary/vendor/etc/media_profiles.xml" ]; then
+    fail "unused vendor media_profiles.xml still present"
+else
+    pass "vendor media_profiles.xml removed"
+fi
+if grep -q '^vendor/etc/media_profiles.xml$' "$DEV/proprietary-files.txt"; then
+    fail "vendor media_profiles.xml still extracted"
+else
+    pass "blob extraction list clean"
+fi
+
+# 3. Kernel configs and required fixes
+for cfg in CONFIG_NETFILTER_XT_MATCH_BPF=y CONFIG_NETFILTER_XT_MATCH_QUOTA2=y \
+           CONFIG_NETFILTER_XT_MATCH_QTAGUID=y CONFIG_BPF_SYSCALL=y; do
+    if grep -qx "$cfg" "$KER/arch/arm64/configs/a46_defconfig"; then
+        pass "a46_defconfig $cfg"
+    else
+        fail "a46_defconfig missing $cfg"
+    fi
+done
+if grep -qx '# CONFIG_NETFILTER_XT_MATCH_OWNER is not set' "$KER/arch/arm64/configs/a46_defconfig"; then
+    pass "a46_defconfig owner match disabled (qtaguid compatible)"
+else
+    fail "a46_defconfig owner/qtaguid conflict"
+fi
+for sha in 90b7988b7 4fc291340 39b0fe5a5 cd90e2f0c; do
+    if git -C "$KER" merge-base --is-ancestor "$sha" HEAD 2>/dev/null; then
+        pass "kernel fix $sha"
+    else
+        fail "kernel fix $sha missing"
+    fi
+done
+
+# 4. Documentation, manifests and evidence
+for f in README.md AGENTS.md MEMORY.md PRD.md .gitmodules \
+         manifests/pins.json manifests/repos.xml \
+         cph1909-a10/docs/BUILDING.md evidence/README.md \
+         "$DEV/README.md" "$KER/Makefile"; do
+    require_file "$f"
+done
+if (cd evidence/device-logs && sha256sum -c --status SHA256SUMS); then
+    pass "evidence/device-logs SHA256SUMS"
+else
+    fail "evidence/device-logs SHA256SUMS mismatch"
+fi
+if python3 - <<'PY' >/dev/null 2>&1
+import json, xml.etree.ElementTree as ET
+json.load(open('manifests/pins.json'))
+ET.parse('manifests/repos.xml')
+ET.parse('cph1909-a10/device/oppo/CPH1909/configs/audio/audio_effects.xml')
+ET.parse('cph1909-a10/device/oppo/CPH1909/configs/media/media_profiles_V1_0.xml')
+PY
+then
+    pass "JSON/XML syntax"
+else
+    fail "JSON/XML syntax"
+fi
+
+echo "---"
+if [ "$FAIL" -eq 0 ]; then echo "VERIFY_META: PASS"; else echo "VERIFY_META: FAIL"; fi
+exit "$FAIL"

@@ -1,0 +1,91 @@
+Current Location Manager state:
+  Current System Time: 12-24 09:33:50.583, Current Elapsed Time: +8m7s165ms
+  Current user: 0 [0]
+  Location mode: true
+  Battery Saver Location Mode: NO_CHANGE
+  Location Listeners:
+    Reciever[7fd46b3 listener UpdateRecord[passive android(1000 foreground) Request[POWER_NONE passive fastest=0] null] monitoring location: false]
+    Reciever[3d3d470 listener UpdateRecord[passive android(1000 foreground) Request[POWER_NONE passive fastest=0] null] monitoring location: true]
+    Reciever[a8bc3e9 listener UpdateRecord[passive com.google.android.gms(10109 foreground) Request[POWER_NONE passive fastest=0] null] monitoring location: false]
+    Reciever[269986e intent UpdateRecord[passive com.google.android.dialer(10105 background) Request[POWER_NONE passive fastest=+12h0m0s0ms] null] monitoring location: false]
+    Reciever[67b9b0f listener UpdateRecord[passive android(1000 foreground) Request[POWER_NONE passive fastest=+30m0s0ms] null] monitoring location: true]
+    Reciever[879c79c listener UpdateRecord[passive com.google.android.gms(10109 foreground) Request[POWER_NONE passive fastest=0] null] monitoring location: false]
+    Reciever[553b5a5 listener UpdateRecord[network android(1000 foreground) Request[POWER_LOW network requested=+1d0h0m0s0ms fastest=+1d0h0m0s0ms] null] monitoring location: true]
+  Active Records by Provider:
+    gps:
+    passive:
+      UpdateRecord[passive android(1000 foreground) Request[POWER_NONE passive fastest=0] null]
+      UpdateRecord[passive android(1000 foreground) Request[POWER_NONE passive fastest=+30m0s0ms] null]
+      UpdateRecord[passive android(1000 foreground) Request[POWER_NONE passive fastest=0] null]
+      UpdateRecord[passive com.google.android.gms(10109 foreground) Request[POWER_NONE passive fastest=0] null]
+      UpdateRecord[passive com.google.android.gms(10109 foreground) Request[POWER_NONE passive fastest=0] null]
+      UpdateRecord[passive com.google.android.dialer(10105 background) Request[POWER_NONE passive fastest=+12h0m0s0ms] null]
+    network:
+      UpdateRecord[network android(1000 foreground) Request[POWER_LOW network requested=+1d0h0m0s0ms fastest=+1d0h0m0s0ms] null]
+  Active GnssMeasurement Listeners:
+  Active GnssNavigationMessage Listeners:
+  Active GnssStatus Listeners:
+    1571 10109 com.google.android.gms: true
+  Historical Records by Provider:
+    com.google.android.gms: gps: Min interval 0 seconds: Max interval 1 seconds: Duration requested 1 total, 1 foreground, out of the last 2 minutes: Last active 0 minutes ago
+    android: passive: Min interval 0 seconds: Max interval 1800 seconds: Duration requested 7 total, 7 foreground, out of the last 7 minutes: Currently active
+    android: network: Interval 86400 seconds: Duration requested 7 total, 7 foreground, out of the last 7 minutes: Currently active
+    com.google.android.dialer: passive: Interval 43200 seconds: Duration requested 7 total, 0 foreground, out of the last 7 minutes: Currently active
+    com.google.android.apps.maps: network: Interval 1 seconds: Duration requested 0 total, 0 foreground, out of the last 2 minutes: Last active 0 minutes ago
+    com.google.android.gms: passive: Min interval 0 seconds: Max interval 9223372036854775 seconds: Duration requested 7 total, 7 foreground, out of the last 7 minutes: Currently active
+    com.google.android.apps.maps: gps: Interval 0 seconds: Duration requested 1 total, 1 foreground, out of the last 2 minutes: Last active 0 minutes ago
+  Last Known Locations:
+  Last Known Locations Coarse Intervals:
+  Geofences:
+  mWhitelist=[] mBlacklist=[]
+  Throttling Whitelisted Packages:
+    com.mgoogle.android.gms
+    com.google.android.gms
+  Bypass Whitelisted Packages:
+    com.mgoogle.android.gms
+    com.google.android.dialer
+    com.google.android.gms
+  fudger: offset: -617, 572 (meters)
+  passive provider:
+    useable=true
+    properties=com.android.internal.location.ProviderProperties@89acd7a
+ report location=true
+  gps provider:
+    useable=true
+    properties=com.android.internal.location.ProviderProperties@ae0d92b
+  mStarted=false   (changed +10s946ms ago)
+  mFixInterval=600000
+  mLowPowerMode=false
+  mGnssMeasurementsProvider.isRegistered()=false
+  mGnssNavigationMessageProvider.isRegistered()=false
+  mDisableGpsForPowerManager=false
+  mTopHalCapabilities=0x10000 ( )
+GNSS_KPI_START
+  KPI logging start time: +15s136ms
+  KPI logging end time: +8m7s176ms
+  Number of location reports: 0
+  Number of TTFF reports: 0
+  Number of position accuracy reports: 0
+  Number of CN0 reports: 0
+  Total number of sv status messages processed: 0
+  Total number of L5 sv status messages processed: 0
+  Total number of sv status messages processed, where sv is used in fix: 0
+  Total number of L5 sv status messages processed, where sv is used in fix: 0
+  Number of L5 CN0 reports: 0
+  Used-in-fix constellation types: 
+GNSS_KPI_END
+Power Metrics
+  Time on battery (min): 109.7957
+  Amount of time (while on battery) Top 4 Avg CN0 > 20.0 dB-Hz (min): 0.0
+  Amount of time (while on battery) Top 4 Avg CN0 <= 20.0 dB-Hz (min): 1.61275
+  Energy consumed while on battery (mAh): 0.0
+Hardware Version: 
+  native internal state: null
+  network provider:
+    useable=true
+    properties=com.android.internal.location.ProviderProperties@629c188
+    service={com.google.android.gms/com.google.android.location.network.NetworkLocationService}@2
+  fused provider:
+    useable=true
+    properties=com.android.internal.location.ProviderProperties@fef0721
+    service={com.google.android.gms/com.google.android.location.fused.FusedLocationService}@1

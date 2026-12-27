@@ -1,0 +1,9 @@
+[submodule "cph1909-a10/device/oppo/CPH1909"]
+	path = cph1909-a10/device/oppo/CPH1909
+	url = ../android_device_oppo_CPH1909
+[submodule "vendor/oppo/CPH1909"]
+	path = vendor/oppo/CPH1909
+	url = ../android_vendor_oppo_CPH1909
+[submodule "cph1909-a10/kernel/oppo/CPH1909"]
+	path = cph1909-a10/kernel/oppo/CPH1909
+	url = ../A5S-8.1-kernel-source
