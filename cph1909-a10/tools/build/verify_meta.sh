@@ -64,6 +64,12 @@ if grep -q 'Indosat IMS 51001' "$DEV/configs/apns-custom.conf" && \
 else
     fail "Indosat 51001 VoLTE/APN config missing"
 fi
+if grep -q 's_otg_switch = true' "$KER/drivers/power/supply/mediatek/charger/mtk_chg_type_det.c" && \
+   grep -qx 'persist.sys.oppo.otg_support=true' "$DEV/vendor.prop"; then
+    pass "OTG enabled (kernel otg_switch default + stock prop)"
+else
+    fail "OTG gate still disabled"
+fi
 if python3 - "$DEV/configs/audio/audio_effects.xml" <<'PY' >/dev/null 2>&1
 import sys, xml.etree.ElementTree as ET
 root = ET.parse(sys.argv[1]).getroot()
@@ -108,7 +114,7 @@ if grep -qx '# CONFIG_NETFILTER_XT_MATCH_OWNER is not set' "$KER/arch/arm64/conf
 else
     fail "a46_defconfig owner/qtaguid conflict"
 fi
-for sha in 90b7988b7 4fc291340 39b0fe5a5 cd90e2f0c; do
+for sha in 90b7988b7 4fc291340 39b0fe5a5 cd90e2f0c b24f6d410; do
     if git -C "$KER" merge-base --is-ancestor "$sha" HEAD 2>/dev/null; then
         pass "kernel fix $sha"
     else

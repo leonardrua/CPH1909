@@ -13,15 +13,16 @@
 
 ## Pinned content repos (2026-12-27)
 
-- `android_device_oppo_CPH1909`: `8247f9e` — audio effects enabled, Dirac
+- `android_device_oppo_CPH1909`: `8224b4a` — audio effects enabled, Dirac
   removed from XML, 0016 patch and stock `media_profiles.xml` entry removed;
   Indosat 51001 IMS APN + carrier config added (see
   device-logs status report actions below).
 - `android_vendor_oppo_CPH1909`: `aee2f55` — unused
   `vendor/etc/media_profiles.xml` blob removed.
-- `A5S-8.1-kernel-source`: `cd90e2f` — `xt_bpf` v1 pinned-path support,
+- `A5S-8.1-kernel-source`: `b24f6d4` — `xt_bpf` v1 pinned-path support,
   `CONFIG_NETFILTER_XT_MATCH_BPF=y`, `xt_quota2` uevent alerts + lock fix,
-  NULL-key `map_get_next_key` (`90b7988`), FFS AIO `USER_DS` fix (`4fc291340`).
+  NULL-key `map_get_next_key` (`90b7988`), FFS AIO `USER_DS` fix (`4fc291340`),
+  OTG `otg_switch` default-on (`b24f6d4`).
 
 ## Key fixes and caveats
 
@@ -93,6 +94,17 @@ Not code-fixed here (documented, need device retest):
 - **Deep sleep**: USB-connected tests cannot reach `suspend_stats success>0`;
   needs a disconnected ping/suspend-stats retest.
 - **Encryption / SELinux enforcing**: deliberately out of scope for now.
+
+## USB OTG
+
+Host mode was dead because the OPPO kernel gates IDDIG interrupts behind
+the power_supply `otg_switch` property (default false; only ColorOS's
+Settings toggle flipped it via `persist.sys.oppo.otg_support`).
+`mt_usb_ext_iddig_int()` swallowed interrupts while the gate was off.
+Fixed by defaulting `s_otg_switch=true` in the kernel (`b24f6d4`) and
+setting `persist.sys.oppo.otg_support=true` in `vendor.prop` (`8224b4a`)
+for stock parity. Kernel HDRC host driver, DTS `otg_iddig`, and the
+`android.hardware.usb.host` feature were already present.
 
 ## Evidence
 

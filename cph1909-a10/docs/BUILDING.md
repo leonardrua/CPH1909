@@ -18,9 +18,9 @@ git submodule status
 
 Expected pins (see `manifests/pins.json`):
 
-- `cph1909-a10/device/oppo/CPH1909`: `8247f9e2b362b8b489ee26df2b431852759f76ed`
+- `cph1909-a10/device/oppo/CPH1909`: `8224b4a470e9286e18487fbc48cb4345b5130cfa`
 - `vendor/oppo/CPH1909`: `aee2f5583206e85a72d1e0a1aa28178cabd55d2f`
-- `cph1909-a10/kernel/oppo/CPH1909`: `cd90e2f0c48c0a6a20ac0442712c66123e7ca909`
+- `cph1909-a10/kernel/oppo/CPH1909`: `b24f6d41060b918cd58bca25d9839f24618e746d`
 
 For a `repo` sync into a LOS 17.1 tree, copy `manifests/repos.xml` to
 `.repo/local_manifests/cph1909.xml`.
@@ -42,7 +42,7 @@ bash cph1909-a10/tools/build/verify_meta.sh
 5. `a46_defconfig` has `CONFIG_NETFILTER_XT_MATCH_BPF=y`,
    `CONFIG_NETFILTER_XT_MATCH_QUOTA2=y`, `CONFIG_NETFILTER_XT_MATCH_QTAGUID=y`,
    `CONFIG_BPF_SYSCALL=y`, and owner match disabled.
-6. Kernel branch contains fixes `90b7988b7`, `4fc291340`, `39b0fe5a5`, `cd90e2f0c`.
+6. Kernel branch contains fixes `90b7988b7`, `4fc291340`, `39b0fe5a5`, `cd90e2f0c`, `b24f6d410`.
 7. Required docs/manifests exist; JSON/XML parses; `evidence/device-logs/SHA256SUMS` verifies.
 
 ## ROM build (external tree)

@@ -8,7 +8,7 @@
     {
       "path": "cph1909-a10/device/oppo/CPH1909",
       "url": "../android_device_oppo_CPH1909",
-      "pin": "8247f9e2b362b8b489ee26df2b431852759f76ed"
+      "pin": "8224b4a470e9286e18487fbc48cb4345b5130cfa"
     },
     {
       "path": "vendor/oppo/CPH1909",
@@ -18,7 +18,7 @@
     {
       "path": "cph1909-a10/kernel/oppo/CPH1909",
       "url": "../A5S-8.1-kernel-source",
-      "pin": "cd90e2f0c48c0a6a20ac0442712c66123e7ca909"
+      "pin": "b24f6d41060b918cd58bca25d9839f24618e746d"
     }
   ]
 }
