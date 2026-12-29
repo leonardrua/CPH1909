@@ -82,6 +82,30 @@ then
 else
     fail "audio_effects.xml library paths must be bare names"
 fi
+if python3 - "$DEV/configs/audio/audio_policy_configuration.xml" <<'PY' >/dev/null 2>&1
+import sys, xml.etree.ElementTree as ET
+root = ET.parse(sys.argv[1]).getroot()
+def ln(tag): return tag.split('}')[-1]
+for el in root.iter():
+    if ln(el.tag) == 'devicePort':
+        t = el.get('type') or ''
+        profiles = [c for c in el if ln(c.tag) == 'profile']
+        if 'AUDIO_DEVICE_OUT_BLUETOOTH_SCO' in t:
+            assert profiles and all('AUDIO_CHANNEL_OUT_MONO' in (p.get('channelMasks') or '') for p in profiles)
+        if t == 'AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET':
+            assert profiles and all('AUDIO_CHANNEL_IN_MONO' in (p.get('channelMasks') or '') for p in profiles)
+PY
+then
+    pass "audio_policy_configuration.xml BT SCO masks are valid"
+else
+    fail "audio_policy_configuration.xml BT SCO masks invalid"
+fi
+if grep -q '^#define DISABLE_WBS' "$DEV/bluetooth/bdroid_buildcfg.h" && \
+   grep -q '^#define BTM_SCO_ENHANCED_SYNC_ENABLED FALSE' "$DEV/bluetooth/bdroid_buildcfg.h"; then
+    pass "Bluetooth SCO CVSD/legacy workarounds configured"
+else
+    fail "Bluetooth SCO build config missing"
+fi
 if grep -q 'FMRadio' "$DEV/device.mk"; then
     fail "FMRadio app packaged (does not compile for this tree)"
 else

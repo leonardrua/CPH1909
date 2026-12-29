@@ -13,10 +13,10 @@
 
 ## Pinned content repos (2026-12-27)
 
-- `android_device_oppo_CPH1909`: `8224b4a` — audio effects enabled, Dirac
+- `android_device_oppo_CPH1909`: `949e57f` — audio effects enabled, Dirac
   removed from XML, 0016 patch and stock `media_profiles.xml` entry removed;
   Indosat 51001 IMS APN + carrier config added (see
-  device-logs status report actions below).
+  device-logs status report actions below); BT SCO policy/codec fix.
 - `android_vendor_oppo_CPH1909`: `aee2f55` — unused
   `vendor/etc/media_profiles.xml` blob removed.
 - `A5S-8.1-kernel-source`: `b24f6d4` — `xt_bpf` v1 pinned-path support,
@@ -105,6 +105,40 @@ Fixed by defaulting `s_otg_switch=true` in the kernel (`b24f6d4`) and
 setting `persist.sys.oppo.otg_support=true` in `vendor.prop` (`8224b4a`)
 for stock parity. Kernel HDRC host driver, DTS `otg_iddig`, and the
 `android.hardware.usb.host` feature were already present.
+
+## Bluetooth call audio
+
+User report (2026-12-29): with a Bluetooth headphone connected, calls showed
+Bluetooth connected but sound stayed on the phone.
+
+Root-cause analysis (static):
+- Android 10 `AudioPolicyManager` builds BT SCO ports from the vendor policy
+  XML. Stock `/vendor/etc/audio_policy_configuration.xml` declared
+  `AUDIO_CHANNEL_OUT_STEREO` for the BT SCO output ports and even for the
+  BT SCO Headset Mic input port; AOSP reference uses `AUDIO_CHANNEL_OUT_MONO`
+  and `AUDIO_CHANNEL_IN_MONO` (the output mask on an input port is a known
+  LineageOS bug pattern, see LineageOS issues #10388/#10389).
+- The MTK audio HAL routes BT SCO through software CVSD/BTCVSD (kernel
+  `CONFIG_SND_SOC_MTK_BTCVSD=y`, `BTCVSD_Playback`/`BTCVSD_Capture` DAI links
+  present; `libbluetooth_mtk_pure.so` `audio_conf_map` maps 0x6765 to
+  `CVSD_REMOVAL`). The AOSP 10 HFP AG stack defaults to mSBC + enhanced
+  Setup Synchronous Connection, which MTK combo firmware can reject; on SCO
+  failure AudioService leaves the call on the phone route.
+
+Fix (device `949e57f`):
+- Ship `configs/audio/audio_policy_configuration.xml` (stock copy) with BT SCO
+  output masks MONO and BT SCO headset mic IN_MONO, installed before the
+  vendor copy in `device.mk`.
+- `bluetooth/bdroid_buildcfg.h`: use Android 10 macro names
+  (`DISABLE_WBS TRUE`, `BTIF_HF_WBS_PREFERRED FALSE`) and
+  `BTM_SCO_ENHANCED_SYNC_ENABLED FALSE` (the stock `BTIF_HF_WBS_PREFERRED`
+  alone only affects HFP client, not AG).
+
+Needs device verification: place a call with BT headset and check
+`AudioALSA*` logs show `bt_device_on = 1` and SCO output; audio should be in
+headset. If hardware rejects even legacy SCO, next step is capturing
+`adb logcat -b all | grep -E 'HeadsetStateMachine|BluetoothAudio|bta_ag|AudioPol|Audioalsa|AudioALSA'`
+during a call.
 
 ## Evidence
 
