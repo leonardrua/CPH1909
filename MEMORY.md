@@ -167,7 +167,12 @@ Fix (device `8f1b659`, vendor `66b8765`): kang the matching donor Android
 `vendor.ril-daemon-mtk` (plus legacy `ril.mtk` trigger and
 `vendor.ril.mtk=1` prop). Manifest now declares radio@1.2/1.4
 (`imsAospSlot1`…), `radio.config@1.1`, mtkradioex@1.3 (`imsSlot1`…) and
-radio_op@2.0; stock radio@2.x/imsa/tc1 entries removed. Jio IMS APNs
+radio_op@2.0; stock radio@2.x/imsa/tc1 entries removed.  kept
+stock (donor drops  used by ; donor RIL
+needs no new-only libsysenv symbols — ABI/symbol audit 2026-12-30: all
+imported blobs are ELF64 AArch64 API-29, version needs only
+LIBC/LIBLOG, system-lib deltas vs old set are VNDK-Q libs LOS 17.1 ships;
+ donor is a strict symbol superset). Jio IMS APNs
 (MCC 405) added to `apns-custom.conf` (were missing).
 
 Needs device verification: `lshal | grep -i mtkradioex` should list

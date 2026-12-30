@@ -8,12 +8,12 @@
     {
       "path": "cph1909-a10/device/oppo/CPH1909",
       "url": "../android_device_oppo_CPH1909",
-      "pin": "8f1b659321a62562dd347b0b2106fc39837450e3"
+      "pin": "e4376e9a6cabf24f8d26fbfe72f186ce0fc37bc9"
     },
     {
       "path": "vendor/oppo/CPH1909",
       "url": "../android_vendor_oppo_CPH1909",
-      "pin": "66b87650d56e1908fa6bb081122a33344827bfb5"
+      "pin": "d4258ed30d065018c4f659b3758dcd77e431578d"
     },
     {
       "path": "cph1909-a10/kernel/oppo/CPH1909",
