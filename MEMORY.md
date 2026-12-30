@@ -13,12 +13,12 @@
 
 ## Pinned content repos (2026-12-27)
 
-- `android_device_oppo_CPH1909`: `8f1b659` — audio effects enabled, Dirac
+- `android_device_oppo_CPH1909`: `e4376e9` — audio effects enabled, Dirac
   removed from XML, 0016 patch and stock `media_profiles.xml` entry removed;
   Indosat 51001 IMS APN + carrier config added (see
   device-logs status report actions below); BT SCO policy/codec fix;
   donor RIL manifest (mtkradioex) + Jio IMS APNs.
-- `android_vendor_oppo_CPH1909`: `66b8765` — unused
+- `android_vendor_oppo_CPH1909`: `d4258ed` — unused
   `vendor/etc/media_profiles.xml` blob removed; donor Android 10 fusion
   RIL replacing the stock 8.1 RIL.
 - `A5S-8.1-kernel-source`: `b24f6d4` — `xt_bpf` v1 pinned-path support,
@@ -159,7 +159,7 @@ the manifest declared only radio@1.1 / imsa / radio_tc1. Earlier ports
 swapped in the donor IMS APK + volte daemons but kept the 8.1 RIL, so IMS
 provisioning could never reach the modem.
 
-Fix (device `8f1b659`, vendor `66b8765`): kang the matching donor Android
+Fix (device `8f1b659`/`e4376e9`, vendor `66b8765`/`d4258ed`): kang the matching donor Android
 10 RIL set from the same RMX1941 dump — `mtkfusionrild`, `libmtk-ril`
 (AT+EAIC=3 patched; Android 10-native Parcel, old ABI patches retired),
 `librilfusion`, `libmtk*` closure, `mtkradioex@1.0`–`1.3`,
@@ -167,12 +167,12 @@ Fix (device `8f1b659`, vendor `66b8765`): kang the matching donor Android
 `vendor.ril-daemon-mtk` (plus legacy `ril.mtk` trigger and
 `vendor.ril.mtk=1` prop). Manifest now declares radio@1.2/1.4
 (`imsAospSlot1`…), `radio.config@1.1`, mtkradioex@1.3 (`imsSlot1`…) and
-radio_op@2.0; stock radio@2.x/imsa/tc1 entries removed.  kept
-stock (donor drops  used by ; donor RIL
+radio_op@2.0; stock radio@2.x/imsa/tc1 entries removed. `libsysenv.so` kept
+stock (donor drops `sysenv_set_in_user` used by `sysenv_daemon`; donor RIL
 needs no new-only libsysenv symbols — ABI/symbol audit 2026-12-30: all
 imported blobs are ELF64 AArch64 API-29, version needs only
 LIBC/LIBLOG, system-lib deltas vs old set are VNDK-Q libs LOS 17.1 ships;
- donor is a strict symbol superset). Jio IMS APNs
+`libratconfig` donor is a strict symbol superset). Jio IMS APNs
 (MCC 405) added to `apns-custom.conf` (were missing).
 
 Needs device verification: `lshal | grep -i mtkradioex` should list
