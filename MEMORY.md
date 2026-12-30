@@ -13,12 +13,14 @@
 
 ## Pinned content repos (2026-12-27)
 
-- `android_device_oppo_CPH1909`: `949e57f` — audio effects enabled, Dirac
+- `android_device_oppo_CPH1909`: `8f1b659` — audio effects enabled, Dirac
   removed from XML, 0016 patch and stock `media_profiles.xml` entry removed;
   Indosat 51001 IMS APN + carrier config added (see
-  device-logs status report actions below); BT SCO policy/codec fix.
-- `android_vendor_oppo_CPH1909`: `aee2f55` — unused
-  `vendor/etc/media_profiles.xml` blob removed.
+  device-logs status report actions below); BT SCO policy/codec fix;
+  donor RIL manifest (mtkradioex) + Jio IMS APNs.
+- `android_vendor_oppo_CPH1909`: `66b8765` — unused
+  `vendor/etc/media_profiles.xml` blob removed; donor Android 10 fusion
+  RIL replacing the stock 8.1 RIL.
 - `A5S-8.1-kernel-source`: `b24f6d4` — `xt_bpf` v1 pinned-path support,
   `CONFIG_NETFILTER_XT_MATCH_BPF=y`, `xt_quota2` uevent alerts + lock fix,
   NULL-key `map_get_next_key` (`90b7988`), FFS AIO `USER_DS` fix (`4fc291340`),
@@ -139,6 +141,42 @@ Needs device verification: place a call with BT headset and check
 headset. If hardware rejects even legacy SCO, next step is capturing
 `adb logcat -b all | grep -E 'HeadsetStateMachine|BluetoothAudio|bta_ag|AudioPol|Audioalsa|AudioALSA'`
 during a call.
+
+## IMS never registers (NoSuchElementException / RADIO_NOT_AVAILABLE)
+
+User report (2026-12-30, Jio SIM): IMS Registration "Not Registered", VoLTE
+Unavailable, calls fail (Jio is VoLTE-only). Logcat: `IMS_RILA:
+getMtkRadioProxy getService/setResponseFunctions:
+java.util.NoSuchElementException`, `ImsConfig getProvisionedValue(25)` →
+`RADIO_NOT_AVAILABLE`; IMS PDN state shows APN type `ims` with null APN.
+`com.mediatek.ims` and all volte daemons were running, props correct.
+
+Root cause: the donor Android 10 `com.mediatek.ims` queries
+`vendor.mediatek.hardware.mtkradioex@1.0::IMtkRadioEx` on instance
+`imsSlot1`, but the shipped stock **8.1** RIL (`librilfusion` +
+`vendor.mediatek.hardware.radio@2.x`) registers no mtkradioex service and
+the manifest declared only radio@1.1 / imsa / radio_tc1. Earlier ports
+swapped in the donor IMS APK + volte daemons but kept the 8.1 RIL, so IMS
+provisioning could never reach the modem.
+
+Fix (device `8f1b659`, vendor `66b8765`): kang the matching donor Android
+10 RIL set from the same RMX1941 dump — `mtkfusionrild`, `libmtk-ril`
+(AT+EAIC=3 patched; Android 10-native Parcel, old ABI patches retired),
+`librilfusion`, `libmtk*` closure, `mtkradioex@1.0`–`1.3`,
+`radio_op@1.1`–`2.0` (64-bit only) — with donor `mtkrild.rc` as
+`vendor.ril-daemon-mtk` (plus legacy `ril.mtk` trigger and
+`vendor.ril.mtk=1` prop). Manifest now declares radio@1.2/1.4
+(`imsAospSlot1`…), `radio.config@1.1`, mtkradioex@1.3 (`imsSlot1`…) and
+radio_op@2.0; stock radio@2.x/imsa/tc1 entries removed. Jio IMS APNs
+(MCC 405) added to `apns-custom.conf` (were missing).
+
+Needs device verification: `lshal | grep -i mtkradioex` should list
+`IMtkRadioEx/imsSlot1`; during boot logcat should show
+`getMtkRadioProxy ... done` and IMS registration; check Settings →
+IMS Registration/VoLTE state and place a Jio VoLTE call. If IMS still
+fails, capture `logcat -b radio` + `dumpsys telephony.registry` /
+`dumpsys ims` to see whether provisioning now succeeds but PDN/registration
+fails next (APN/carrier config).
 
 ## Evidence
 

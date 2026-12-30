@@ -106,6 +106,20 @@ if grep -q '^#define DISABLE_WBS' "$DEV/bluetooth/bdroid_buildcfg.h" && \
 else
     fail "Bluetooth SCO build config missing"
 fi
+if grep -q '@1.3::IMtkRadioEx/imsSlot1' "$DEV/manifest.xml" && \
+   grep -q '@1.4::IRadio/imsAospSlot1' "$DEV/manifest.xml" && \
+   [ -f "$VEN/proprietary/vendor/lib64/vendor.mediatek.hardware.mtkradioex@1.3.so" ] && \
+   [ -f "$VEN/proprietary/vendor/lib64/librilfusion.so" ] && \
+   [ ! -e "$VEN/proprietary/vendor/lib64/vendor.mediatek.hardware.radio@2.7_vendor.so" ]; then
+    pass "donor Android 10 RIL (mtkradioex/imsSlot) declared and shipped"
+else
+    fail "donor RIL mtkradioex manifest/vendor mismatch"
+fi
+if grep -q 'Jio IMS 405840' "$DEV/configs/apns-custom.conf"; then
+    pass "Jio IMS APNs present"
+else
+    fail "Jio IMS APNs missing"
+fi
 if grep -q 'FMRadio' "$DEV/device.mk"; then
     fail "FMRadio app packaged (does not compile for this tree)"
 else
