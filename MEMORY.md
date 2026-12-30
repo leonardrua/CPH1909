@@ -13,7 +13,7 @@
 
 ## Pinned content repos (2026-12-27)
 
-- `android_device_oppo_CPH1909`: `e4376e9` — audio effects enabled, Dirac
+- `android_device_oppo_CPH1909`: `cad201c` — audio effects enabled, Dirac
   removed from XML, 0016 patch and stock `media_profiles.xml` entry removed;
   Indosat 51001 IMS APN + carrier config added (see
   device-logs status report actions below); BT SCO policy/codec fix;
@@ -185,7 +185,7 @@ fails next (APN/carrier config).
 
 ## Framework patches 0008/0010/0011 vs donor Android 10 RIL (objdump audit)
 
-- **0008 (empty logical modem ID) — obsolete with donor.** Old
+- **0008 (empty logical modem ID) — removed in device `cad201c`.** Old
   `libmtk-ril` has no `RfxRilUtils::getLogicalModemId` and zero-fills the
   capability struct UUID. Donor adds it (`0x1cb1b8`: major-SIM-aware index
   + `__vsprintf_chk` format `modem_sys%d_ps%d`), called from
@@ -193,7 +193,9 @@ fails next (APN/carrier config).
   `getHardwareConfig` — distinct non-empty IDs, so ProxyController's
   duplicate check passes unaided. `librilfusion`
   `convertRilRadioCapabilityToHal` is byte-identical old vs donor.
-  Patch is now dead code; safe to drop, harmless to keep.
+  Framework chain verified: `mNewLogicalModemIds` comes from
+  `Phone.getModemUuId()` (GET response). Patch deleted (CI glob-applies
+  `patches/*.patch`, no workflow change needed).
 - **0010 (skip no-op capability revert) — keep as guard.** Donor
   `sendRadioCapabilityURC` (`0x264268`) → `obtainUrc(0xcd1f)` →
   `responseToRilj`; `librilfusion` `radioCapabilityIndicationInd`
