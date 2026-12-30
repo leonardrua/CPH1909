@@ -183,6 +183,40 @@ fails, capture `logcat -b radio` + `dumpsys telephony.registry` /
 `dumpsys ims` to see whether provisioning now succeeds but PDN/registration
 fails next (APN/carrier config).
 
+## Framework patches 0008/0010/0011 vs donor Android 10 RIL (objdump audit)
+
+- **0008 (empty logical modem ID) — obsolete with donor.** Old
+  `libmtk-ril` has no `RfxRilUtils::getLogicalModemId` and zero-fills the
+  capability struct UUID. Donor adds it (`0x1cb1b8`: major-SIM-aware index
+  + `__vsprintf_chk` format `modem_sys%d_ps%d`), called from
+  `requestGetRadioCapability`, `sendRadioCapabilityURC` and
+  `getHardwareConfig` — distinct non-empty IDs, so ProxyController's
+  duplicate check passes unaided. `librilfusion`
+  `convertRilRadioCapabilityToHal` is byte-identical old vs donor.
+  Patch is now dead code; safe to drop, harmless to keep.
+- **0010 (skip no-op capability revert) — keep as guard.** Donor
+  `sendRadioCapabilityURC` (`0x264268`) → `obtainUrc(0xcd1f)` →
+  `responseToRilj`; `librilfusion` `radioCapabilityIndicationInd`
+  (`0x98988`, registered, vtable `+0x1a0` call) delivers
+  `radioCapabilityChanged` on the @1.4 service the framework now
+  registers functions on. With START fixed at source (0008 root cause),
+  transactions should complete via notification (session check in
+  `onNotificationRadioCapabilityChanged`) and never reach the timeout
+  revert. Patch only activates on that timeout path — zero cost on the
+  success path, insurance against an AT+EFUN reset loop if any stall
+  remains. Not removed.
+- **0011 (ecclist `;` parsing + drop `08`) — still needed, keep.** Donor
+  `parseSimEcc` (`0x281c48`) still writes `ril.ecclist1` as
+  `number,mcc;` (`%s,%s;` format strings, unchanged from old). Donor
+  adds the HAL 1.4 path (`updateEmergencyNumber` → `responseToRilj`;
+  `librilfusion` `emergencyNumberListInd` `0x9a298`, registered), but Q
+  `EmergencyNumberTracker` falls back to the ecclist property whenever
+  the radio list is empty (boot window, no-SIM slot), and the hardcoded
+  `08` no-SIM list is framework-only code no RIL can fix. Note
+  `ecc_list.xml` itself contains `Ecc="08" Condition="0"` (no-SIM only);
+  donor `XmlEccNumberSource` parses Condition, verify on device that
+  08-prefixed dialing works with SIM inserted.
+
 ## Evidence
 
 `evidence/device-logs/` holds captured logcat/dmesg/kmsg text from the
