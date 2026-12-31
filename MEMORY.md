@@ -204,11 +204,19 @@ Static audit (baksmali of donor `ImsService.apk` + objdump):
 - Carrier overlay correct for 40551 (`carrier_volte_available_bool`,
   APN, `config_carrier_volte_available`).
 
-Awaiting decisive runtime evidence: `lshal | grep -i radio`,
+Update 2026-12-31 later: user supplied `ims_check.txt` +
+`volte_only.txt` — both are logcat-only (no dumpsys/lshal/getprop
+sections), same rotated buffers (main from 12:53:50). IMS app emits
+zero logs because its logging is gated: `ImsConfigAdapter` DEBUG =
+(eng build) || `persist.vendor.log.tel_dbg==1`; userdebug + unset prop
+= silent. Still `isVolteEnabled()=false` at 13:17/13:25, IMS APN found
+but never enabled.
+
+Awaiting decisive runtime evidence: set
+`persist.vendor.log.tel_dbg=1`, reboot, then capture
 `dumpsys ims` (provisioned values + feature states),
-`getprop persist.vendor.operator.optr` + volte props, and a fresh
-boot capture (`logcat -b main,radio,system` right after reboot, before
-buffer rotation) filtered on ims/volte.
+`lshal | grep -i radio`, `getprop persist.vendor.operator.optr`,
+and a fresh boot `logcat -b main,radio,system` before rotation.
 
 ## Framework patches 0008/0010/0011 vs donor Android 10 RIL (objdump audit)
 
