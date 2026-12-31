@@ -175,13 +175,40 @@ LIBC/LIBLOG, system-lib deltas vs old set are VNDK-Q libs LOS 17.1 ships;
 `libratconfig` donor is a strict symbol superset). Jio IMS APNs
 (MCC 405) added to `apns-custom.conf` (were missing).
 
-Needs device verification: `lshal | grep -i mtkradioex` should list
-`IMtkRadioEx/imsSlot1`; during boot logcat should show
-`getMtkRadioProxy ... done` and IMS registration; check Settings →
-IMS Registration/VoLTE state and place a Jio VoLTE call. If IMS still
-fails, capture `logcat -b radio` + `dumpsys telephony.registry` /
-`dumpsys ims` to see whether provisioning now succeeds but PDN/registration
-fails next (APN/carrier config).
+Update 2026-12-31 (user log `ALL_in_one_log_(VoLTE & Incoming Call).txt`,
+Airtel 40551 SIM): IMS still not registered — `ImsPhone.isVolteEnabled()=
+false`, IMS service state OUT_OF_SERVICE/UNKNOWN, IMS APN `ims` never
+enabled (Airtel IMS 40551 APN exists in DB), no `RADIO_NOT_AVAILABLE` /
+`NoSuchElementException` anymore. Capture buffers rotated: main retained
+only from 12:53:50, radio from 12:36:55 — boot-time IMS app/ImsConfig
+logs are lost, so the failing link is not visible in this log.
+
+Static audit (baksmali of donor `ImsService.apk` + objdump):
+- Provision path: framework `ImsConfigImpl` → `MtkImsService` →
+  `ImsConfigController.getProvisionedValue` (10 s wait) →
+  `ImsRILAdapter.getImsCfgProvisionValue` → `IMtkRadioEx` on `imsSlotN`
+  (`MtkImsManagerEx`/`ImsCommonUtil.supportMdAutoSetupIms()` =
+  `ro.vendor.md_auto_setup_ims==1` ✓ set) → librilfusion
+  `mtkRadioEx::getProvisionValueResponse` → `libmtk-ril`
+  `RtcImsConfigController::getProvisionValue` → modem `AT+EIMS*`.
+  All handlers present in donor blobs.
+- `RilOpProxy: dlopen failed in libmtk-rilop.so: (null)` spam is the
+  `isOMSupport()` path (`persist.vendor.operator.optr` unset → returns
+  true → misleading log), not a dlopen failure: `initOpLibrary`/
+  `registerOpService` are unconditional in `RIL_startEventLoop`/
+  `RIL_register`, `libmtk-rilop.so` exports plain `registerOpService`,
+  deps/symbols all resolve. APK contains no `radio_op`/`OpImsRILd`
+  strings at all — IMS app does not call IRadioOp directly.
+- IImsa HIDL: no binary registers it (donor manifest lacks imsa too;
+  ImsaProxy failure is expected, socket fallback `VaSocketIO` used).
+- Carrier overlay correct for 40551 (`carrier_volte_available_bool`,
+  APN, `config_carrier_volte_available`).
+
+Awaiting decisive runtime evidence: `lshal | grep -i radio`,
+`dumpsys ims` (provisioned values + feature states),
+`getprop persist.vendor.operator.optr` + volte props, and a fresh
+boot capture (`logcat -b main,radio,system` right after reboot, before
+buffer rotation) filtered on ims/volte.
 
 ## Framework patches 0008/0010/0011 vs donor Android 10 RIL (objdump audit)
 
