@@ -13,7 +13,7 @@
 
 ## Pinned content repos (2026-12-27)
 
-- `android_device_oppo_CPH1909`: `2692615` — audio effects enabled, Dirac
+- `android_device_oppo_CPH1909`: `fb1acbc` — audio effects enabled, Dirac
   removed from XML, 0016 patch and stock `media_profiles.xml` entry removed;
   Indosat 51001 IMS APN + carrier config added (see
   device-logs status report actions below); BT SCO policy/codec fix;
@@ -182,6 +182,24 @@ IMS Registration/VoLTE state and place a Jio VoLTE call. If IMS still
 fails, capture `logcat -b radio` + `dumpsys telephony.registry` /
 `dumpsys ims` to see whether provisioning now succeeds but PDN/registration
 fails next (APN/carrier config).
+
+## No call UI on incoming calls (2026-12-31)
+
+Log (`incoming_call_log.txt`, user-supplied): Telecom receives the call
+(`NEW -> RINGING`, ringtone plays, missed-call notification after caller
+hangs up) but binds no UI: `InCallController: defaultDialer: null`,
+`Package Manager could not find ComponentName:
+com.android.dialer/com.android.incallui.InCallServiceImpl`,
+`current UI doesn't support call; not binding`. Google Dialer
+(`com.google.android.dialer`) is installed but is not the default phone
+app (non-default candidates are skipped) and `com.android.dialer` is
+absent/disabled in PM — normally it ships via `telephony_product.mk`.
+Not a RIL regression: call state reaches Telecom fine.
+
+Fix in device `fb1acbc`: package `Dialer` explicitly in `device.mk`.
+Immediate workaround on existing builds: Settings → Default apps →
+Phone app → Google Dialer (or `cmd role add-role-holder
+android.app.role.DIALER com.google.android.dialer`).
 
 ## Framework patches 0008/0010/0011 vs donor Android 10 RIL (objdump audit)
 
