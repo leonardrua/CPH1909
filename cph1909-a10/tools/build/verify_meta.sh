@@ -115,6 +115,13 @@ if grep -q '@1.3::IMtkRadioEx/imsSlot1' "$DEV/manifest.xml" && \
 else
     fail "donor RIL mtkradioex manifest/vendor mismatch"
 fi
+if grep -q '^persist.vendor.radio.msimmode=dsds' "$DEV/vendor.prop" && \
+   grep -q '^ro.vendor.mtk_md1_support=9' "$DEV/vendor.prop" && \
+   grep -q '^persist.vendor.mtk_ct_volte_support=3' "$DEV/vendor.prop"; then
+    pass "donor RIL vendor-namespace props present"
+else
+    fail "donor RIL vendor-namespace props missing"
+fi
 if grep -q 'Jio IMS 405840' "$DEV/configs/apns-custom.conf"; then
     pass "Jio IMS APNs present"
 else

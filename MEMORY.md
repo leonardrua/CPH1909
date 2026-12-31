@@ -13,7 +13,7 @@
 
 ## Pinned content repos (2026-12-27)
 
-- `android_device_oppo_CPH1909`: `cad201c` — audio effects enabled, Dirac
+- `android_device_oppo_CPH1909`: `2692615` — audio effects enabled, Dirac
   removed from XML, 0016 patch and stock `media_profiles.xml` entry removed;
   Indosat 51001 IMS APN + carrier config added (see
   device-logs status report actions below); BT SCO policy/codec fix;
@@ -218,6 +218,28 @@ fails next (APN/carrier config).
   `ecc_list.xml` itself contains `Ecc="08" Condition="0"` (no-SIM only);
   donor `XmlEccNumberSource` parses Condition, verify on device that
   08-prefixed dialing works with SIM inserted.
+
+## RIL properties: stock vs donor namespace
+
+Strings audit of old (8.1) vs donor (A10) `librilfusion`/`libmtk-ril`
+reads (159 vs 196 prop names, 9 common): donor moved everything to the
+vendor namespace — `ril.*`→`vendor.ril.*`,
+`persist.radio.*`→`persist.vendor.radio.*`, `ro.mtk_*`→`ro.vendor.mtk_*`,
+`persist.mtk_*`→`persist.vendor.mtk.*`. Stock-name settings in
+`vendor.prop` are ignored by the donor blobs (framework may still read
+some, e.g. `persist.radio.multisim.config`).
+
+Fixed in device `2692615`: added the 18 boot props the donor
+`build.prop` sets and the donor RIL reads (fd counters, `msimmode=dsds`,
+`mtk_dsbp_support`, ps2/ps3 RAT, `ro.vendor.mtk_data_config/embms/
+external_sim*/fd/md1_support=9/sim_card_onoff/hot_swap/world_phone`,
+`ro.vendor.radio.max.multisim`) plus vendor mirrors of
+`ril_mode/rild_read_imsi/md_world_mode/modem_monitor/smart.data.switch`.
+Value alignments: `persist.vendor.mtk_ct_volte_support` 1→3 (enum per
+disasm: `isCtVolteSupport` cmp `'1'`, `isCtMixVolteSupport` `'2'`,
+`isHvolteSupport` `'3'` — donor value enables HVoLTE RAT-switch path);
+RAT strings `Lf/Lt/W/T/G`→`Lf/Lt/W/G` (donor, no TD-SCDMA; `Lt` retained
+so `MtkImsManager.isLteSupported` still passes).
 
 ## Evidence
 
