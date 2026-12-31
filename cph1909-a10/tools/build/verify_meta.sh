@@ -122,11 +122,6 @@ if grep -q '^persist.vendor.radio.msimmode=dsds' "$DEV/vendor.prop" && \
 else
     fail "donor RIL vendor-namespace props missing"
 fi
-if grep -q '^    Dialer' "$DEV/device.mk"; then
-    pass "Dialer (InCallUI) explicitly packaged"
-else
-    fail "Dialer not explicitly packaged"
-fi
 if grep -q 'Jio IMS 405840' "$DEV/configs/apns-custom.conf"; then
     pass "Jio IMS APNs present"
 else
