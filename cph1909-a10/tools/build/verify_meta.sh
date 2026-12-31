@@ -122,6 +122,11 @@ if grep -q '^persist.vendor.radio.msimmode=dsds' "$DEV/vendor.prop" && \
 else
     fail "donor RIL vendor-namespace props missing"
 fi
+if ! grep -q 'libims_abi_v28' "$DEV/device.mk" && [ ! -d "$DEV/compat/ims_abi" ]; then
+    pass "libims_abi shim dropped (donor socketwrapper)"
+else
+    fail "libims_abi shim still present"
+fi
 if grep -q 'Jio IMS 405840' "$DEV/configs/apns-custom.conf"; then
     pass "Jio IMS APNs present"
 else

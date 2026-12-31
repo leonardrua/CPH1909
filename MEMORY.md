@@ -13,14 +13,15 @@
 
 ## Pinned content repos (2026-12-27)
 
-- `android_device_oppo_CPH1909`: `7487537` — audio effects enabled, Dirac
+- `android_device_oppo_CPH1909`: `11123f3` — audio effects enabled, Dirac
   removed from XML, 0016 patch and stock `media_profiles.xml` entry removed;
   Indosat 51001 IMS APN + carrier config added (see
   device-logs status report actions below); BT SCO policy/codec fix;
   donor RIL manifest (mtkradioex) + Jio IMS APNs.
-- `android_vendor_oppo_CPH1909`: `d4258ed` — unused
+- `android_vendor_oppo_CPH1909`: `32fedbf` — unused
   `vendor/etc/media_profiles.xml` blob removed; donor Android 10 fusion
-  RIL replacing the stock 8.1 RIL.
+  RIL replacing the stock 8.1 RIL; donor system VT natives replacing
+  the stock 8.1 leftovers.
 - `A5S-8.1-kernel-source`: `b24f6d4` — `xt_bpf` v1 pinned-path support,
   `CONFIG_NETFILTER_XT_MATCH_BPF=y`, `xt_quota2` uevent alerts + lock fix,
   NULL-key `map_get_next_key` (`90b7988`), FFS AIO `USER_DS` fix (`4fc291340`),
@@ -217,6 +218,21 @@ Awaiting decisive runtime evidence: set
 `dumpsys ims` (provisioned values + feature states),
 `lshal | grep -i radio`, `getprop persist.vendor.operator.optr`,
 and a fresh boot `logcat -b main,radio,system` before rotation.
+
+System-side VT stack completed 2026-12-31 (device `11123f3`, vendor
+`32fedbf`): the remaining stock API-27 system libs (`libcomutils`,
+`libimsma_{adapt,rtp,socketwrapper}`, `libsignal`, `libsysenv_system`,
+`libvt_avsync`, system `videotelephony@1.0` client libs) are now donor
+QP1A builds — symbol-audited chain `vtservice` → `libmtk_vt_service`
+→ `libimsma` → `{sink,source,rtp,comutils,signal}` (remaining UNDs are
+system/`libvcodec_cap` only); `vtservice`/`vt_wrapper` were already
+donor-identical. Donor `libimsma_socketwrapper` links `libnetd_client`
+directly (no HTTPBase UNDs), so `libims_abi_v28{,_system}` dropped:
+packages, `compat/ims_abi/`, extract fixup and docs removed; final
+tree scan shows zero `libims_abi` DT_NEEDED references.
+`libvtservice_abi_v28` kept (stock `libstagefright_wfd_mtk`/
+`libmtkavenhancements` still consume it). Graphics closure libs stay
+stock (serve stock vendor graphics; not DT_NEEDED by donor VT libs).
 
 ## Framework patches 0008/0010/0011 vs donor Android 10 RIL (objdump audit)
 
