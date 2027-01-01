@@ -13,12 +13,12 @@
 
 ## Pinned content repos (2026-12-27)
 
-- `android_device_oppo_CPH1909`: `9ca5c91` — audio effects enabled, Dirac
+- `android_device_oppo_CPH1909`: `8df2ac9` — audio effects enabled, Dirac
   removed from XML, 0016 patch and stock `media_profiles.xml` entry removed;
   Indosat 51001 IMS APN + carrier config added (see
   device-logs status report actions below); BT SCO policy/codec fix;
   donor RIL manifest (mtkradioex) + Jio IMS APNs.
-- `android_vendor_oppo_CPH1909`: `f4aa007` — unused
+- `android_vendor_oppo_CPH1909`: `5e99c8b` — unused
   `vendor/etc/media_profiles.xml` blob removed; donor Android 10 fusion
   RIL replacing the stock 8.1 RIL; donor system VT natives replacing
   the stock 8.1 leftovers.
@@ -238,7 +238,12 @@ stock (vendor `f4aa007`, device `9ca5c91`): its only consumer
 `libshowlogo` takes zero symbols from it (presence-only DT_NEEDED,
 disasm-verified; it defines its own fs_mgr copy), so either build is
 behavior-identical and stock deps (`libshim_showlogo`, `libbase-v28`)
-are all present.
+are all present. The P-Salik "QP1A" dump's system partition turned out
+to be SDK33/coral-derived (hence API30 notes on the VT libs kang'd
+from it); the 8 API30 libs were replaced with Mediatek-leaks C.55
+(SDK29) builds (vendor `5e99c8b`, device `8df2ac9`), symbol-audited
+(tree `libmtk_vt_service` UNDs ⊆ C.55 `libimsma`; C.55
+`libsource`/`libsink` no longer NEED `libvtservice_abi_v28`).
 
 ## Framework patches 0008/0010/0011 vs donor Android 10 RIL (objdump audit)
 
