@@ -13,12 +13,12 @@
 
 ## Pinned content repos (2026-12-27)
 
-- `android_device_oppo_CPH1909`: `11123f3` — audio effects enabled, Dirac
+- `android_device_oppo_CPH1909`: `9ca5c91` — audio effects enabled, Dirac
   removed from XML, 0016 patch and stock `media_profiles.xml` entry removed;
   Indosat 51001 IMS APN + carrier config added (see
   device-logs status report actions below); BT SCO policy/codec fix;
   donor RIL manifest (mtkradioex) + Jio IMS APNs.
-- `android_vendor_oppo_CPH1909`: `32fedbf` — unused
+- `android_vendor_oppo_CPH1909`: `f4aa007` — unused
   `vendor/etc/media_profiles.xml` blob removed; donor Android 10 fusion
   RIL replacing the stock 8.1 RIL; donor system VT natives replacing
   the stock 8.1 leftovers.
@@ -221,7 +221,7 @@ and a fresh boot `logcat -b main,radio,system` before rotation.
 
 System-side VT stack completed 2026-12-31 (device `11123f3`, vendor
 `32fedbf`): the remaining stock API-27 system libs (`libcomutils`,
-`libimsma_{adapt,rtp,socketwrapper}`, `libsignal`, `libsysenv_system`,
+`libimsma_{adapt,rtp,socketwrapper}`, `libsignal`,
 `libvt_avsync`, system `videotelephony@1.0` client libs) are now donor
 QP1A builds — symbol-audited chain `vtservice` → `libmtk_vt_service`
 → `libimsma` → `{sink,source,rtp,comutils,signal}` (remaining UNDs are
@@ -233,6 +233,12 @@ tree scan shows zero `libims_abi` DT_NEEDED references.
 `libvtservice_abi_v28` kept (stock `libstagefright_wfd_mtk`/
 `libmtkavenhancements` still consume it). Graphics closure libs stay
 stock (serve stock vendor graphics; not DT_NEEDED by donor VT libs).
+`libsysenv_system` was briefly swapped with the rest, then restored to
+stock (vendor `f4aa007`, device `9ca5c91`): its only consumer
+`libshowlogo` takes zero symbols from it (presence-only DT_NEEDED,
+disasm-verified; it defines its own fs_mgr copy), so either build is
+behavior-identical and stock deps (`libshim_showlogo`, `libbase-v28`)
+are all present.
 
 ## Framework patches 0008/0010/0011 vs donor Android 10 RIL (objdump audit)
 

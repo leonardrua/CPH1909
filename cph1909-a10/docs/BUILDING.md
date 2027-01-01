@@ -18,8 +18,8 @@ git submodule status
 
 Expected pins (see `manifests/pins.json`):
 
-- `cph1909-a10/device/oppo/CPH1909`: `11123f3338aadcee63eb6f33985fc9a42c703d81`
-- `vendor/oppo/CPH1909`: `32fedbf7f1b7397fdb8f0f95349e63651d7e7061`
+- `cph1909-a10/device/oppo/CPH1909`: `9ca5c919c076e567abb5b21f597219568cd95c12`
+- `vendor/oppo/CPH1909`: `f4aa0071c2ae6b78a07adecabb37800bac75a839`
 - `cph1909-a10/kernel/oppo/CPH1909`: `b24f6d41060b918cd58bca25d9839f24618e746d`
 
 For a `repo` sync into a LOS 17.1 tree, copy `manifests/repos.xml` to
